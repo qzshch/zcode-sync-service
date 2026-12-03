@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# Zcode 会话同步服务 v2（NAS 中心化）——PC 端零预装脚本
+# ZCode 会话同步服务 v2（NAS 中心化）——PC 端零预装脚本
 # 架构: NAS 是唯一的控制面与数据面。
 #   对任意受管 PC 只有两个要求: ①sshd(NAS 公钥已授权) ②python3。
 #   所有同步逻辑由 NAS 经 `ssh <pc> "python -"` 随指令下发执行:
@@ -305,7 +305,7 @@ def build_merge_inc_script(mappings):
         "    con = sqlite3.connect(local, timeout=30)\n"
         "    added = {}\n"
         "    def legal_cols(t, row):\n"
-        "        # 两机 Zcode 版本可能不同（新版 27 列 vs 旧版 25 列），按目标表实际列取交集（09-20 升级实测）\n"
+        "        # 两机 ZCode 版本可能不同（新版 27 列 vs 旧版 25 列），按目标表实际列取交集（09-20 升级实测）\n"
         "        valid = {r[1] for r in con.execute(f'PRAGMA main.table_info({t})').fetchall()}\n"
         "        return [c for c in row.keys() if c in valid]\n"
         "    for t, rows in data['tables'].items():\n"
