@@ -1,0 +1,11 @@
+config.json
+config.local.json
+service.sqlite
+service.sqlite-wal
+service.sqlite-shm
+service.log
+snapshots/
+__pycache__/
+*.pyc
+.venv/
+.env

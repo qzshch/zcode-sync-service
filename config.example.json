@@ -1,0 +1,29 @@
+{
+  "_comment": "复制为 config.json 后按你的环境修改；config.json 已在 .gitignore 中，不会入库。",
+  "bind": "0.0.0.0",
+  "port": 7777,
+  "detect_interval_sec": 300,
+  "idle_minutes": 15,
+  "sync_timeout_sec": 2400,
+  "chunk_mb": 24,
+  "nodes": {
+    "homepc": {
+      "name": "PC A",
+      "hostname": "pc-a",
+      "ssh": ["ssh", "-o", "BatchMode=yes", "-o", "ConnectTimeout=10", "user@192.0.2.10"],
+      "nas_url": "http://192.0.2.100:7777",
+      "mappings": [
+        ["C:\\Users\\alice\\.zcode\\workspace\\default", "C:\\Users\\alice\\.zcode\\workspace\\default"]
+      ]
+    },
+    "workpc": {
+      "name": "PC B",
+      "hostname": "pc-b",
+      "ssh": ["ssh", "-o", "BatchMode=yes", "-o", "ConnectTimeout=20", "user@192.0.2.11"],
+      "nas_url": "http://192.0.2.100:7777",
+      "mappings": [
+        ["C:\\Users\\alice\\.zcode\\workspace\\default", "C:\\Users\\bob\\.zcode\\workspace\\default"]
+      ]
+    }
+  }
+}
