@@ -32,6 +32,8 @@ ZCode 会话跨机同步服务：以 NAS 为中心，在两台 PC 之间增量�
 - 同步方向语义：`sync(target)` = 把对端最新内容合并进 `target`
 - 同步链路：源机 SQLite backup 快照 → 落源机临时文件 → NAS 分块拉取（Range + md5）→ NAS 一次性 HTTP 端点 → 目标机拉取并幂等合并 → 回填 ZCode 任务索引
 
+> v1（PC 端常驻 agent + SMB 中转）已退役，不在本仓库中；本仓库只包含 v2（NAS 中心化）实现。
+
 ## 前置条件
 
 - **NAS**：Python 3.11+、OpenSSH 客户端、可写目录（存放 `service.sqlite` 与临时快照）
