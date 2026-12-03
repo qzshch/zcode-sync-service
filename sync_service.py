@@ -284,7 +284,7 @@ def build_merge_inc_script(mappings):
         "    got = 0\n"
         "    with open(pkg, 'wb') as f:\n"
         "        while got < total:\n"
-        "            end = min(got + (24 << 20) - 1, total - 1)\n"
+        "            end = min(got + (" + str(CHUNK) + ") - 1, total - 1)\n"
         "            d = b''\n"
         "            for att in range(8):\n"
         "                try:\n"
@@ -340,6 +340,9 @@ def build_merge_inc_script(mappings):
         "        con.execute(f'DELETE FROM main.todo WHERE session_id IN ({ph})', sids)\n"
         "    for row in data['todo']:\n"
         "        cols = legal_cols('todo', row)\n"
+        "        ph = ','.join('?' * len(cols))\n"
+        "        con.execute(f'INSERT OR REPLACE INTO main.todo ({\",\".join(cols)}) VALUES ({ph})',\n"
+        "                    [row[c] for c in cols])\n"
         "    con.commit()\n"
         "    # 回填任务索引（新增会话）+ touch\n"
         "    tpath = os.path.join(os.path.expanduser('~'), '.zcode', 'v2', 'tasks-index.sqlite')\n"
@@ -547,7 +550,7 @@ def sync_pair_inc(target, src, trigger, wm):
         SNAP_TOKENS[token] = {"path": inc_file, "exp": time.time() + 1800}
         url = f"{NODES[target]['nas_url'].rstrip('/')}/data/snap/{token}"
         ok, out, err = run_on(target, build_merge_inc_script(NODES[target]["mappings"]),
-                              timeout=3600, args=[url])
+                              timeout=SYNC_TIMEOUT, args=[url])
         result = json.loads(out.splitlines()[-1]) if ok and out else {"ok": False, "error": err[:200]}
         SNAP_TOKENS.pop(token, None)
         try:
